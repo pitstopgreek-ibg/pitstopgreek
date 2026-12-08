@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Panel de pedidos · PitStop Greek</title>
+  <link rel="stylesheet" href="css/panel.css?v=1">
+</head>
+<body>
+  <!-- ======== INGRESO ======== -->
+  <main class="entrada" id="entrada">
+    <form class="entrada__caja" id="entradaForm" novalidate>
+      <p class="eti">Solo personal PitStop</p>
+      <h1>Panel de pedidos</h1>
+      <p>Revisa cada pedido, mira el comprobante y, si el pago está bien, envía el recibo al correo del cliente con un clic.</p>
+      <label class="campo"><span>Usuario del panel</span>
+        <input id="entradaUsuario" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label class="campo"><span>Clave del panel</span>
+        <input type="password" id="entradaClave" autocomplete="current-password" required></label>
+      <p class="error" id="entradaErr" role="alert"></p>
+      <button class="btn btn--rojo" type="submit" id="entradaBtn">Entrar</button>
+      <a class="volver" href="index.html">← Volver a la web</a>
+    </form>
+  </main>
+
+  <!-- ======== PANEL ======== -->
+  <div class="panel" id="panel" hidden>
+    <header class="barra">
+      <a class="marca" href="index.html" title="Ir a la web">PitStop <b>Greek</b> <small>Panel</small></a>
+      <div class="barra__acc">
+        <span class="hora" id="hora"></span>
+        <button class="btn btn--linea" type="button" id="herrBtn" aria-expanded="false" aria-controls="herr">Clientes</button>
+        <button class="btn btn--linea" type="button" id="actualizar">Actualizar</button>
+        <button class="btn btn--linea" type="button" id="salir">Salir</button>
+      </div>
+    </header>
+
+    <form class="herr" id="herr" hidden novalidate>
+      <h2>Restablecer contraseña de un cliente</h2>
+      <p>Úsalo solo si el cliente te escribe <b>desde el celular que registró</b>. Le damos una clave temporal y, al entrar, la web le pide crear una nueva.</p>
+      <div class="herr__fila">
+        <input id="herrUsuario" placeholder="Usuario o correo del cliente" autocapitalize="none" spellcheck="false" aria-label="Usuario o correo del cliente">
+        <button class="btn btn--rojo" type="submit" id="herrOk">Crear clave temporal</button>
+      </div>
+      <p class="error" id="herrErr" role="alert"></p>
+      <div class="herr__res" id="herrRes" hidden></div>
+    </form>
+
+    <div class="filtros" role="tablist" aria-label="Filtrar pedidos">
+      <button type="button" role="tab" data-filtro="Por verificar" aria-selected="true">Por verificar <span data-n="Por verificar">0</span></button>
+      <button type="button" role="tab" data-filtro="Pago verificado">Verificados <span data-n="Pago verificado">0</span></button>
+      <button type="button" role="tab" data-filtro="Entregado">Entregados <span data-n="Entregado">0</span></button>
+      <button type="button" role="tab" data-filtro="Pago rechazado">Rechazados <span data-n="Pago rechazado">0</span></button>
+      <button type="button" role="tab" data-filtro="Cancelado">Cancelados <span data-n="Cancelado">0</span></button>
+      <button type="button" role="tab" data-filtro="">Todos <span data-n="">0</span></button>
+      <input type="search" id="buscar" placeholder="Buscar n.º, nombre, celular, documento…" aria-label="Buscar pedido">
+    </div>
+
+    <div class="cuerpo">
+      <section class="lista" id="lista" aria-label="Pedidos"></section>
+
+      <section class="detalle" id="detalle" aria-live="polite">
+        <div class="vacio" id="vacio">
+          <p>Elige un pedido de la lista para ver el recibo y el comprobante.</p>
+        </div>
+
+        <article id="ficha" hidden>
+          <button class="btn-txt atras" type="button" id="atras">← Pedidos</button>
+
+          <div class="ficha__cols">
+            <div class="recibo" id="recibo">
+              <div class="recibo__cab">
+                <span class="recibo__marca">PitStop <b>Greek</b></span>
+                <span class="recibo__tipo">Recibo de compra</span>
+              </div>
+              <div class="recibo__cuerpo">
+                <div class="recibo__top">
+                  <h2 id="rNum"></h2>
+                  <span class="estado" id="rEstado"></span>
+                </div>
+                <dl class="recibo__datos">
+                  <dt>Fecha</dt><dd id="rFecha"></dd>
+                  <dt>Cliente</dt><dd id="rNombre"></dd>
+                  <dt>Usuario</dt><dd id="rUsuario"></dd>
+                  <dt>Documento</dt><dd id="rDoc"></dd>
+                  <dt>Celular</dt><dd><a id="rCel" target="_blank" rel="noopener"></a></dd>
+                  <dt>Correo</dt><dd id="rCorreo"></dd>
+                  <dt>Entrega</dt><dd id="rEntrega"></dd>
+                </dl>
+                <table class="recibo__items"><tbody id="rItems"></tbody></table>
+                <div class="recibo__dom" id="rDomFila">
+                  <label for="rDom">Domicilio (lo paga al recibir)</label>
+                  <span class="pesos"><span>$</span><input id="rDom" inputmode="numeric" maxlength="7" placeholder="Opcional"></span>
+                </div>
+                <div class="recibo__total"><span>Total pagado</span><b id="rTotal"></b></div>
+                <p class="nota" id="rNotas" hidden></p>
+                <p class="recibo__enviado" id="rEnviado" hidden></p>
+              </div>
+            </div>
+
+            <div class="comprobante">
+              <h3>Comprobante del cliente</h3>
+              <div class="comprobante__marco" id="cMarco"><p id="cTxt">Cargando comprobante…</p><img id="cImg" alt="Comprobante de pago subido por el cliente" hidden></div>
+              <p class="comprobante__ayuda">Compara el <b>valor</b>, la <b>fecha</b> y el <b>destinatario</b> con tu Nequi antes de confirmar.</p>
+              <a class="btn-txt" id="cAbrir" target="_blank" rel="noopener" hidden>Abrir la imagen en grande</a>
+            </div>
+          </div>
+
+          <div class="acciones" id="acciones">
+            <p class="error" id="accErr" role="alert"></p>
+            <button class="btn btn--verde" type="button" id="aVerificar">✔ Pago correcto · enviar recibo</button>
+            <div class="acciones__mas">
+              <button class="btn btn--linea" type="button" id="aEntregado">Marcar entregado</button>
+              <button class="btn btn--linea" type="button" id="aRechazarAbrir">Rechazar pago</button>
+              <button class="btn btn--linea" type="button" id="aCancelar">Cancelar pedido</button>
+              <button class="btn btn--linea" type="button" id="aPendiente" hidden>Volver a «Por verificar»</button>
+            </div>
+            <div class="rechazo" id="rechazo" hidden>
+              <label class="campo"><span>Motivo (le llega al cliente por correo)</span>
+                <textarea id="rMotivo" rows="3" maxlength="300" placeholder="Ej.: el valor del comprobante es $10.000 y el pedido es de $16.000."></textarea></label>
+              <div class="rechazo__btns">
+                <button class="btn btn--rojo" type="button" id="aRechazar">Enviar rechazo al cliente</button>
+                <button class="btn-txt" type="button" id="aRechazarNo">No rechazar</button>
+              </div>
+            </div>
+            <div class="confirma" id="confirma" hidden>
+              <p id="confirmaTxt"></p>
+              <button class="btn btn--rojo" type="button" id="confirmaSi">Sí</button>
+              <button class="btn-txt" type="button" id="confirmaNo">No</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" hidden></div>
+
+  <script src="js/panel.js?v=1"></script>
+</body>
+</html>
