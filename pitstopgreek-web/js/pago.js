@@ -10,8 +10,8 @@
   // ====== CONFIGURACIÓN DEL PAGO ======
   const PAGO = {
     qr: 'img/pago/qr-nequi.png',     // imagen del QR (cámbiala por el QR de la empresa)
-    titular: 'PitStop Greek',       // nombre que aparece en el QR
-    llave: 'Próximamente',            // llave Bre-B / Nequi para pagar sin escanear
+    titular: 'Karen Montoya',       // nombre que aparece en el QR
+    llave: '@3115863306',            // llave Bre-B / Nequi para pagar sin escanear
     maxMB: 8                          // tamaño máximo del comprobante
   };
   // =====================================
