@@ -11,7 +11,7 @@ const WHATSAPP_VISIBLE = '000 000 0000';
 // Redes sociales: pega el enlace completo entre las comillas. Si queda vacío, no se muestra.
 // Ej.: Instagram: 'https://www.instagram.com/pitstopgreek'
 const REDES = {
-  Instagram: '',
+  Instagram: 'https://www.instagram.com/pitstopgreek',
   TikTok: '',
   Facebook: ''
 };
