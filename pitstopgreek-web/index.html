@@ -134,8 +134,52 @@
     <section class="cierre">
       <div class="cierre__in">
         <div><h2>¿Listo para tu parada?</h2></div>
-        <div class="cierre__acc"><a class="btn btn--negro" href="tienda.html">Ir a la tienda</a><a class="btn btn--blanco" data-wa="Hola PitStop Greek, tengo una pregunta." href="#">Escríbenos</a></div>
+        <div class="cierre__acc"><a class="btn btn--negro" href="tienda.html">Ir a la tienda</a><a class="btn btn--blanco" href="#contacto">Escríbenos</a></div>
       </div>
+    </section>
+    <!-- ====================== CONTACTO ====================== -->
+    <section class="sec contacto" id="contacto">
+      <style>
+        .contacto{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,5vw,64px);align-items:start}
+        .contacto h2{font-size:clamp(34px,5vw,56px)}
+        .contacto__txt p:not(.eti){font-size:20px;color:var(--suave);margin:16px 0 0}
+        .contacto__ig{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-family:var(--titulo);font-style:italic;font-weight:900;text-transform:uppercase;color:var(--negro);text-decoration:none;font-size:18px}
+        .contacto__ig:hover{color:var(--rojo)}
+        .cform{display:grid;gap:14px}
+        .cform__fila{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .cform label{display:grid;gap:6px;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+        .cform input,.cform textarea{font:400 19px var(--texto);padding:12px 14px;border:2px solid var(--negro);border-radius:0;background:#fff;color:var(--negro);width:100%;box-sizing:border-box}
+        .cform input:focus,.cform textarea:focus{outline:3px solid var(--rojo);outline-offset:1px}
+        .cform textarea{min-height:130px;resize:vertical}
+        .cform .acepto{display:flex;gap:10px;align-items:flex-start;font-weight:400;text-transform:none;letter-spacing:0;font-size:16px}
+        .cform .acepto input{width:auto;margin-top:3px}
+        .cform .btn{justify-self:start}
+        .cform__miel{position:absolute;left:-9999px}
+        .cform__estado{font-size:18px;font-weight:700;min-height:1.2em;margin:0}
+        .cform__estado.ok{color:#1a7f37}.cform__estado.error{color:var(--rojo)}
+        @media (max-width:760px){.contacto,.cform__fila{grid-template-columns:1fr}}
+      </style>
+      <div class="contacto__txt">
+        <p class="eti">Contacto</p>
+        <h2>Hablemos</h2>
+        <p>¿Pedidos para eventos, preguntas o propuestas? Escríbenos y te respondemos al correo.</p>
+        <a class="contacto__ig" href="https://www.instagram.com/pitstopgreek" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+          @pitstopgreek
+        </a>
+      </div>
+      <form class="cform" id="cform" novalidate>
+        <div class="cform__fila">
+          <label>Nombre<input name="nombre" autocomplete="name" required maxlength="80"></label>
+          <label>Correo<input name="correo" type="email" autocomplete="email" required maxlength="120"></label>
+        </div>
+        <label>Asunto<input name="asunto" required maxlength="120" value="Quiero contactarme con PitStop Greek"></label>
+        <label>Mensaje<textarea name="mensaje" required maxlength="2000">Hola, PitStop Greek. Quiero contactarme con ustedes para </textarea></label>
+        <input class="cform__miel" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="acepto"><input type="checkbox" name="autorizo" required> <span>Autorizo el <a href="legal.html#privacidad" target="_blank">tratamiento de mis datos</a> para responder este mensaje.</span></label>
+        <button class="btn btn--rojo" type="submit">Enviar mensaje</button>
+        <p class="cform__estado" id="cformEstado" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
@@ -212,6 +256,7 @@
   <script src="js/legal.js?v=9"></script>
   <script src="js/registro.js?v=9"></script>
   <script src="js/pago.js?v=9"></script>
+  <script src="js/contacto.js?v=1"></script>
   <script>
   (function(){var m=document.getElementById('mapaIbague');if(!m)return;
    if(!('IntersectionObserver' in window)){m.classList.add('vivo');return;}
